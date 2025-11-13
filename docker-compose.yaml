@@ -1,0 +1,23 @@
+name: avocado-hp-api
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: avocado-hp-api-postgres
+    environment:
+      POSTGRES_DB: avocado-hp-api
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5432:5432"
+    volumes:
+      - avocado-hp-api_postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  avocado-hp-api_postgres_data:

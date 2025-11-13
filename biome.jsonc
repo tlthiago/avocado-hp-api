@@ -1,0 +1,30 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "extends": ["ultracite/core"],
+  "files": {
+    "ignoreUnknown": false,
+    "includes": [
+      "!!**/node_modules",
+      "!!**/dist",
+      "!!**/.git",
+      "!!**/.husky",
+      "!!**/drizzle"
+    ]
+  },
+  "linter": {
+    "rules": {
+      "performance": {
+        "noBarrelFile": "off"
+      },
+      "nursery": {
+        "useMaxParams": "off"
+      },
+      "suspicious": {
+        "useAwait": "off"
+      },
+      "complexity": {
+        "noExcessiveCognitiveComplexity": "off"
+      }
+    }
+  }
+}
